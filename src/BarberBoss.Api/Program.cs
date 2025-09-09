@@ -1,4 +1,5 @@
 using BarberBoss.Infrastructure;
+using BarberBoss.Infrastructure.Migrations;
 using Scalar.AspNetCore;
 
 
@@ -24,4 +25,12 @@ app.UseAuthorization();
 
 app.MapControllers();
 
+await MigrateDatabase();
+
 app.Run();
+
+async Task MigrateDatabase()
+{
+    await using var scope = app.Services.CreateAsyncScope();
+    await DataBaseMigration.MigrateDatabase(scope.ServiceProvider);
+}
