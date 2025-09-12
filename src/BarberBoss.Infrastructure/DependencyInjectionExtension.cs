@@ -1,4 +1,7 @@
-﻿using BarberBoss.Infrastructure.DataAccess;
+﻿using BarberBoss.Domain.Repositories;
+using BarberBoss.Domain.Repositories.Services;
+using BarberBoss.Infrastructure.DataAccess;
+using BarberBoss.Infrastructure.DataAccess.Repositories;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
@@ -9,6 +12,13 @@ public static class DependencyInjectionExtension
     public static void AddInfrastructure(this IServiceCollection services, IConfiguration configuration)
     {
         AddDbContext(services, configuration);
+        AddRepositories(services);
+    }
+
+    private static void AddRepositories(IServiceCollection services)
+    {
+        services.AddScoped<IUnitOfWork, UnitOfWork>();
+        services.AddScoped<IServicesWriteOnlyRepository, ServicesRepository>();
     }
 
     private static void AddDbContext(IServiceCollection services, IConfiguration configuration)
