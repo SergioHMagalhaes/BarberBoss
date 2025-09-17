@@ -35,4 +35,15 @@ public static class ServiceExtensions
             })]
         };
     }
+
+    public static ResponseServiceJson MapToResponseDetailed(this Service service)
+    {
+        return new ResponseServiceJson
+        {
+            Id = service.Id,
+            Name = service.Name,
+            Description = service.Description,
+            Price = service.Price
+        };
+    }
 }

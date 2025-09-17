@@ -1,4 +1,5 @@
 ﻿using BarberBoss.Application.UseCases.Services.GetAll;
+using BarberBoss.Application.UseCases.Services.GetById;
 using BarberBoss.Application.UseCases.Services.Register;
 using BarberBoss.Communication.Requests;
 using BarberBoss.Communication.Responses;
@@ -32,5 +33,19 @@ public class ServicesController : ControllerBase
             return Ok(response);
         
         return NoContent();
+    }
+
+    [HttpGet]
+    [Route("{id}")]
+    [ProducesResponseType(typeof(ResponseServiceJson), StatusCodes.Status200OK)]
+    [ProducesResponseType(typeof(ResponseErrorJson), StatusCodes.Status400BadRequest)]
+    public async Task<IActionResult> GetById(
+        [FromServices] IGetServiceByIdUseCase useCase,
+        [FromRoute] long id)
+    {
+        var response = await useCase.Execute(id);
+
+        return Ok(response);
+
     }
 }

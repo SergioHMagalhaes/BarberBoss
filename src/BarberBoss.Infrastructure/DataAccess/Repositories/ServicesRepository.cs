@@ -19,4 +19,11 @@ internal class ServicesRepository : IServicesWriteOnlyRepository, IServicesReadO
     {
         return await _dbContext.Services.AsNoTracking().ToListAsync();
     }
+
+    public async Task<Service?> GetById(long id)
+    {
+        return await _dbContext.Services
+            .AsNoTracking()
+            .FirstOrDefaultAsync(s => s.Id == id);
+    }
 }
