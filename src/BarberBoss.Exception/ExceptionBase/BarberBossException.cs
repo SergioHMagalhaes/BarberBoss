@@ -1,0 +1,9 @@
+﻿namespace BarberBoss.Exception.ExceptionBase;
+public abstract class BarberBossException : SystemException
+{
+    protected BarberBossException() { }
+    protected BarberBossException(string message) : base(message) { }
+
+    public abstract int StatusCode { get; }
+    public abstract List<string> GetErrors();
+}

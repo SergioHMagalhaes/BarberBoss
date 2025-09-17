@@ -1,9 +1,9 @@
-﻿using AutoMapper;
-using BarberBoss.Application.Extensions;
+﻿using BarberBoss.Application.Extensions;
 using BarberBoss.Communication.Requests;
 using BarberBoss.Communication.Responses;
 using BarberBoss.Domain.Repositories;
 using BarberBoss.Domain.Repositories.Services;
+using BarberBoss.Exception.ExceptionBase;
 
 namespace BarberBoss.Application.UseCases.Services.Register;
 public class RegisterServiceUseCase : IRegisterServiceUseCase
@@ -37,7 +37,8 @@ public class RegisterServiceUseCase : IRegisterServiceUseCase
 
         if (result.IsValid == false)
         {
-            throw new ArgumentNullException(nameof(request));
+            var errorMessage = result.Errors.Select(f => f.ErrorMessage).ToList();
+            throw new ErrorOnValidationException(errorMessage);
         }
     }
 }

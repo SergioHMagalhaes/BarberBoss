@@ -8,10 +8,10 @@ public class ServiceValidator : AbstractValidator<RequestServiceJson>
     {
         RuleFor(service => service.Name)
             .NotEmpty()
-            .WithMessage("Service name is required.");
+            .WithMessage("O nome é obrigatório.");
   
         RuleFor(service => service.Price)
             .GreaterThan(0)
-            .WithMessage("Service price must be greater than zero.");
+            .WithMessage("O preço do serviço não pode ser igual ou menor que zero.");
     }
 }
