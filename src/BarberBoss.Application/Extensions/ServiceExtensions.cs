@@ -22,4 +22,17 @@ public static class ServiceExtensions
             Name = service.Name
         };
     }
+
+    public static ResponseServicesJson MapToResponse(this IEnumerable<Service> services)
+    {
+        return new ResponseServicesJson
+        {
+            Services = [.. services.Select(s => new ResponseShortServiceJson
+            {
+                Id = s.Id,
+                Name = s.Name,
+                Price = s.Price
+            })]
+        };
+    }
 }

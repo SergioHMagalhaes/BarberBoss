@@ -1,4 +1,5 @@
-﻿using BarberBoss.Application.UseCases.Services.Register;
+﻿using BarberBoss.Application.UseCases.Services.GetAll;
+using BarberBoss.Application.UseCases.Services.Register;
 using BarberBoss.Communication.Requests;
 using BarberBoss.Communication.Responses;
 using Microsoft.AspNetCore.Mvc;
@@ -18,5 +19,18 @@ public class ServicesController : ControllerBase
         var response = await useCase.Execute(request);
 
         return Created(string.Empty, response);
+    }
+
+    [HttpGet]
+    [ProducesResponseType(typeof(ResponseServicesJson), StatusCodes.Status200OK)]
+    [ProducesResponseType(typeof(ResponseErrorJson), StatusCodes.Status400BadRequest)]
+    public async Task<IActionResult> GetAll([FromServices] IGetAllServicesUseCase useCase)
+    {
+        var response = await useCase.Execute();
+
+        if (response.Services.Count != 0)
+            return Ok(response);
+        
+        return NoContent();
     }
 }

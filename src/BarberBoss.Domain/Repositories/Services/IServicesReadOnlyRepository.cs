@@ -1,0 +1,7 @@
+﻿using BarberBoss.Domain.Entities;
+
+namespace BarberBoss.Domain.Repositories.Services;
+public interface IServicesReadOnlyRepository
+{
+    Task<List<Service>> GetAll();
+}

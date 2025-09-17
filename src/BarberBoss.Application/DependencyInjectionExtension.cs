@@ -1,4 +1,5 @@
-﻿using BarberBoss.Application.UseCases.Services.Register;
+﻿using BarberBoss.Application.UseCases.Services.GetAll;
+using BarberBoss.Application.UseCases.Services.Register;
 using Microsoft.Extensions.DependencyInjection;
 
 namespace BarberBoss.Application;
@@ -11,6 +12,7 @@ public static class DependencyInjectionExtension
 
     private static void AddUseCases(IServiceCollection services)
     {
+        services.AddScoped<IGetAllServicesUseCase, GetAllServicesUseCase>();
         services.AddScoped<IRegisterServiceUseCase, RegisterServiceUseCase>();
     }
 }
