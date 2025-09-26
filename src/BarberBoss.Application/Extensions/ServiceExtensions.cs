@@ -15,6 +15,13 @@ public static class ServiceExtensions
         };
     }
 
+    public static void MapToUpdatedDomain(this Service service, RequestServiceJson request)
+    {
+        service.Name = request.Name;
+        service.Description = request.Description;
+        service.Price = request.Price;
+    }
+
     public static ResponseRegisteredServiceJson MapToResponse(this Service service)
     {
         return new ResponseRegisteredServiceJson

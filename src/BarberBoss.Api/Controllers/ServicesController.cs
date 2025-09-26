@@ -2,6 +2,7 @@
 using BarberBoss.Application.UseCases.Services.GetAll;
 using BarberBoss.Application.UseCases.Services.GetById;
 using BarberBoss.Application.UseCases.Services.Register;
+using BarberBoss.Application.UseCases.Services.Update;
 using BarberBoss.Communication.Requests;
 using BarberBoss.Communication.Responses;
 using Microsoft.AspNetCore.Mvc;
@@ -59,6 +60,22 @@ public class ServicesController : ControllerBase
         [FromRoute] long id)
     {
         await useCase.Execute(id);
+
+        return NoContent();
+
+    }
+
+    [HttpPut]
+    [Route("{id}")]
+    [ProducesResponseType(StatusCodes.Status204NoContent)]
+    [ProducesResponseType(typeof(ResponseErrorJson), StatusCodes.Status400BadRequest)]
+    [ProducesResponseType(typeof(ResponseErrorJson), StatusCodes.Status404NotFound)]
+    public async Task<IActionResult> Update(
+        [FromServices] IUpdateServiceUseCase useCase,
+        [FromRoute] long id,
+        [FromBody] RequestServiceJson request)
+    {
+        await useCase.Execute(id, request);
 
         return NoContent();
 

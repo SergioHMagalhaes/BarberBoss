@@ -3,7 +3,7 @@ using BarberBoss.Domain.Repositories.Services;
 using Microsoft.EntityFrameworkCore;
 
 namespace BarberBoss.Infrastructure.DataAccess.Repositories;
-internal class ServicesRepository : IServicesWriteOnlyRepository, IServicesReadOnlyRepository
+internal class ServicesRepository : IServicesWriteOnlyRepository, IServicesReadOnlyRepository, IServicesUpdateOnlyRepository
 {
     private readonly BarberBossDbContext _dbContext;
     public ServicesRepository(BarberBossDbContext dbContext)
@@ -32,10 +32,20 @@ internal class ServicesRepository : IServicesWriteOnlyRepository, IServicesReadO
         return await _dbContext.Services.AsNoTracking().ToListAsync();
     }
 
-    public async Task<Service?> GetById(long id)
+    async Task<Service?> IServicesReadOnlyRepository.GetById(long id)
     {
         return await _dbContext.Services
             .AsNoTracking()
             .FirstOrDefaultAsync(s => s.Id == id);
+    }
+
+    async Task<Service?> IServicesUpdateOnlyRepository.GetById(long id)
+    {
+        return await _dbContext.Services.FirstOrDefaultAsync(e => e.Id == id);
+    }
+
+    public void Update(Service service)
+    {
+        _dbContext.Services.Update(service);
     }
 }

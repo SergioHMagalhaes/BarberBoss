@@ -20,6 +20,7 @@ public static class DependencyInjectionExtension
         services.AddScoped<IUnitOfWork, UnitOfWork>();
         services.AddScoped<IServicesWriteOnlyRepository, ServicesRepository>();
         services.AddScoped<IServicesReadOnlyRepository, ServicesRepository>();
+        services.AddScoped<IServicesUpdateOnlyRepository, ServicesRepository>();
     }
 
     private static void AddDbContext(IServiceCollection services, IConfiguration configuration)
