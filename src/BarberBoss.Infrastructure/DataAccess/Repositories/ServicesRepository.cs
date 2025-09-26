@@ -14,6 +14,18 @@ internal class ServicesRepository : IServicesWriteOnlyRepository, IServicesReadO
     {
         await _dbContext.Services.AddAsync(service);
     }
+    public async Task<bool> Delete(long id)
+    {
+        var result = await _dbContext.Services.FirstOrDefaultAsync(ex => ex.Id == id);
+        if (result is null)
+        {
+            return false;
+        }
+
+        _dbContext.Services.Remove(result);
+
+        return true;
+    }
 
     public async Task<List<Service>> GetAll()
     {
