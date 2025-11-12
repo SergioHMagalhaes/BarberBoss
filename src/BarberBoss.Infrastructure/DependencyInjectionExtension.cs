@@ -1,4 +1,5 @@
 ﻿using BarberBoss.Domain.Repositories;
+using BarberBoss.Domain.Repositories.Sales;
 using BarberBoss.Domain.Repositories.Services;
 using BarberBoss.Infrastructure.DataAccess;
 using BarberBoss.Infrastructure.DataAccess.Repositories;
@@ -21,6 +22,8 @@ public static class DependencyInjectionExtension
         services.AddScoped<IServicesWriteOnlyRepository, ServicesRepository>();
         services.AddScoped<IServicesReadOnlyRepository, ServicesRepository>();
         services.AddScoped<IServicesUpdateOnlyRepository, ServicesRepository>();
+        services.AddScoped<ISalesWriteOnlyRepository, SalesRepository>();
+        services.AddScoped<ISalesReadOnlyRepository, SalesRepository>();
     }
 
     private static void AddDbContext(IServiceCollection services, IConfiguration configuration)

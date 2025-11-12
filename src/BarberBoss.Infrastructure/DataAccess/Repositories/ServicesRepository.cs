@@ -1,6 +1,7 @@
 ﻿using BarberBoss.Domain.Entities;
 using BarberBoss.Domain.Repositories.Services;
 using Microsoft.EntityFrameworkCore;
+using System.Threading;
 
 namespace BarberBoss.Infrastructure.DataAccess.Repositories;
 internal class ServicesRepository : IServicesWriteOnlyRepository, IServicesReadOnlyRepository, IServicesUpdateOnlyRepository
@@ -47,5 +48,19 @@ internal class ServicesRepository : IServicesWriteOnlyRepository, IServicesReadO
     public void Update(Service service)
     {
         _dbContext.Services.Update(service);
+    }
+
+    public async Task<int> CountByIds(List<long> serviceIds)
+    {
+        return await _dbContext.Services
+            .Where(s => serviceIds.Contains(s.Id))
+            .CountAsync();
+    }
+
+    public async Task<List<Service>> GetByIds(List<long> ids)
+    {
+        return await _dbContext.Services
+            .Where(s =>  ids.Contains(s.Id))
+            .ToListAsync();
     }
 }

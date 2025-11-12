@@ -7,4 +7,5 @@ internal class BarberBossDbContext : DbContext
     public BarberBossDbContext(DbContextOptions options) : base(options) { }
 
     public DbSet<Service> Services { get; set; }
+    public DbSet<Sale> Sales { get; set; }
 }
