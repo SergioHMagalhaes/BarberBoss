@@ -1,4 +1,5 @@
-﻿using BarberBoss.Application.UseCases.Services.Delete;
+﻿using BarberBoss.Application.UseCases.Sales.Register;
+using BarberBoss.Application.UseCases.Services.Delete;
 using BarberBoss.Application.UseCases.Services.GetAll;
 using BarberBoss.Application.UseCases.Services.GetById;
 using BarberBoss.Application.UseCases.Services.Register;
@@ -17,7 +18,7 @@ public static class DependencyInjectionExtension
     {
         services.AddScoped<IGetAllServicesUseCase, GetAllServicesUseCase>();
         services.AddScoped<IGetServiceByIdUseCase, GetServiceByIdUseCase>();
-        services.AddScoped<IRegisterServiceUseCase, RegisterServiceUseCase>();
+        services.AddScoped<IRegisterSaleUseCase, RegisterSaleUseCase>();
         services.AddScoped<IDeleteServiceUseCase, DeleteServiceUseCase>();
         services.AddScoped<IUpdateServiceUseCase, UpdateServiceUseCase>();
     }
