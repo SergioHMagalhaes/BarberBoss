@@ -1,4 +1,5 @@
-﻿using BarberBoss.Application.UseCases.Sales.GetAll;
+﻿using BarberBoss.Application.UseCases.Sales.Delete;
+using BarberBoss.Application.UseCases.Sales.GetAll;
 using BarberBoss.Application.UseCases.Sales.GetById;
 using BarberBoss.Application.UseCases.Sales.Register;
 using BarberBoss.Application.UseCases.Services.Delete;
@@ -53,4 +54,19 @@ public class SalesController : ControllerBase
         return Ok(response);
 
     }
+
+    [HttpDelete]
+    [Route("{id}")]
+    [ProducesResponseType(StatusCodes.Status204NoContent)]
+    [ProducesResponseType(typeof(ResponseErrorJson), StatusCodes.Status404NotFound)]
+    public async Task<IActionResult> Delete(
+        [FromServices] IDeleteSaleUseCase useCase,
+        [FromRoute] long id)
+    {
+        await useCase.Execute(id);
+
+        return NoContent();
+
+    }
+
 }
