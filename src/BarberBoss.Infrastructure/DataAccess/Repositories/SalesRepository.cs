@@ -29,7 +29,10 @@ internal class SalesRepository : ISalesWriteOnlyRepository, ISalesReadOnlyReposi
 
     public async Task<List<Sale>> GetAll()
     {
-        return await _dbContext.Sales.AsNoTracking().ToListAsync();
+        return await _dbContext.Sales
+            .AsNoTracking()
+            .Include(s => s.Services)
+            .ToListAsync();
     }
 
     public async Task<Sale?> GetById(long id)

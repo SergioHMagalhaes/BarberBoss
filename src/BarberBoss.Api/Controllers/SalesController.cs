@@ -1,4 +1,5 @@
-﻿using BarberBoss.Application.UseCases.Sales.Register;
+﻿using BarberBoss.Application.UseCases.Sales.GetAll;
+using BarberBoss.Application.UseCases.Sales.Register;
 using BarberBoss.Application.UseCases.Services.Delete;
 using BarberBoss.Application.UseCases.Services.GetAll;
 using BarberBoss.Application.UseCases.Services.GetById;
@@ -14,7 +15,7 @@ namespace BarberBoss.Api.Controllers;
 public class SalesController : ControllerBase
 {
     [HttpPost]
-    [ProducesResponseType(typeof(ResponseRegisteredServiceJson), StatusCodes.Status201Created)]
+    [ProducesResponseType(typeof(ResponseRegisteredSaleJson), StatusCodes.Status201Created)]
     [ProducesResponseType(typeof(ResponseErrorJson), StatusCodes.Status400BadRequest)]
     public async Task<IActionResult> Register(
         [FromServices] IRegisterSaleUseCase useCase,
@@ -23,5 +24,18 @@ public class SalesController : ControllerBase
         var response = await useCase.Execute(request);
 
         return Created(string.Empty, response);
+    }
+
+    [HttpGet]
+    [ProducesResponseType(typeof(ResponseSalesJson), StatusCodes.Status200OK)]
+    [ProducesResponseType(typeof(ResponseErrorJson), StatusCodes.Status400BadRequest)]
+    public async Task<IActionResult> GetAllSales([FromServices] IGetAllSalesUseCase useCase)
+    {
+        var response = await useCase.Execute();
+
+        if (response.Sales.Count != 0)
+            return Ok(response);
+
+        return NoContent();
     }
 }
