@@ -38,4 +38,21 @@ public static class SaleExtensions
             })]
         };
     }
+    public static ResponseSaleJson MapToResponseDetailed(this Sale sale)
+    {
+        return new ResponseSaleJson
+        {
+            Id = sale.Id,
+            Description = sale.Description,
+            Price = sale.Price,
+            PaymentType = (Communication.Enums.PaymentType)sale.PaymentType,
+            Date = sale.Date,
+            Services = [.. sale.Services.Select(sevice => new ResponseShortServiceJson
+            {
+                Id = sevice.Id,
+                Name = sevice.Name,
+                Price = sevice.Price
+            })]
+        };
+    }
 }

@@ -1,4 +1,5 @@
 ﻿using BarberBoss.Application.UseCases.Sales.GetAll;
+using BarberBoss.Application.UseCases.Sales.GetById;
 using BarberBoss.Application.UseCases.Sales.Register;
 using BarberBoss.Application.UseCases.Services.Delete;
 using BarberBoss.Application.UseCases.Services.GetAll;
@@ -37,5 +38,19 @@ public class SalesController : ControllerBase
             return Ok(response);
 
         return NoContent();
+    }
+
+    [HttpGet]
+    [Route("{id}")]
+    [ProducesResponseType(typeof(ResponseSaleJson), StatusCodes.Status200OK)]
+    [ProducesResponseType(typeof(ResponseErrorJson), StatusCodes.Status400BadRequest)]
+    public async Task<IActionResult> GetById(
+        [FromServices] IGetSaleByIdUseCase useCase,
+        [FromRoute] long id)
+    {
+        var response = await useCase.Execute(id);
+
+        return Ok(response);
+
     }
 }

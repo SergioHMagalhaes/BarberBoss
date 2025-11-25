@@ -39,6 +39,7 @@ internal class SalesRepository : ISalesWriteOnlyRepository, ISalesReadOnlyReposi
     {
         return await _dbContext.Sales
             .AsNoTracking()
+            .Include(s => s.Services)
             .FirstOrDefaultAsync(s => s.Id == id);
     }
 }
